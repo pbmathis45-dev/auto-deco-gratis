@@ -267,7 +267,7 @@ class $modify(AutoDecoEditorUI, EditorUI) {
         auto undo = UndoObject::createWithArray(createdObjects, UndoCommand::New);
         auto undoFailed = false;
         if (undo) {
-            m_editorLayer->addToUndoList(undo);
+            m_editorLayer->addToUndoList(undo, false);
         } else {
             log::error("Auto Deco created decorations but could not register an undo action.");
             undoFailed = true;
