@@ -1,0 +1,12 @@
+{
+	"geode": ">=v6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"id": "autodeco.free",
+	"name": "Auto Deco Gratis",
+	"version": "1.0.0",
+	"developer": "Comunidad",
+	"description": "Añade detalles decorativos a las esquinas exteriores de bloques sólidos con un toque.",
+	"dependencies": {}
+}
