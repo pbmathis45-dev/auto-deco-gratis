@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/ObjectIDs.hpp>
 #include <Geode/modify/EditorUI.hpp>
 
 #include <array>
@@ -227,16 +228,16 @@ class $modify(AutoDecoEditorUI, EditorUI) {
                     break;
                 }
 
-                auto decoration = GameObject::createWithKey(kDecorationObjectID);
+                auto decoration = m_editorLayer->createObject(
+                    kDecorationObjectID, decorationPosition, true
+                );
                 if (!decoration) {
                     log::error("Auto Deco could not create decoration object {}.", kDecorationObjectID);
                     creationFailed = true;
                     break;
                 }
-                decoration->setPosition(decorationPosition);
                 decoration->setScale(0.45f);
                 decoration->setColor(ccc3(255, 255, 255));
-                m_editorLayer->addObject(decoration);
                 createdObjects->addObject(decoration);
                 createdDecorations.push_back(decoration);
             }
@@ -263,7 +264,7 @@ class $modify(AutoDecoEditorUI, EditorUI) {
             return;
         }
 
-        auto undo = UndoObject::create(createdObjects, UndoCommand::Create);
+        auto undo = UndoObject::createWithArray(createdObjects, UndoCommand::New);
         auto undoFailed = false;
         if (undo) {
             m_editorLayer->addToUndoList(undo);
